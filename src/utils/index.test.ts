@@ -140,7 +140,7 @@ describe("utils - environment detection", () => {
 
       expect(() => assertNodeEnvironment()).toThrow(EnvironmentError)
       expect(() => assertNodeEnvironment()).toThrow(
-        "This functionality requires Node.js environment"
+        "This functionality requires Node.js environment",
       )
 
       global.process = originalProcess
@@ -151,7 +151,7 @@ describe("utils - environment detection", () => {
     it("should throw in Node.js environment", () => {
       expect(() => assertBrowserEnvironment()).toThrow(EnvironmentError)
       expect(() => assertBrowserEnvironment()).toThrow(
-        "This functionality requires browser environment"
+        "This functionality requires browser environment",
       )
     })
 

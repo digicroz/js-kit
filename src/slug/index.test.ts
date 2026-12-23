@@ -120,7 +120,7 @@ describe("slug utilities", () => {
 
     it("should handle custom separator", () => {
       expect(convertToSlug("Hello World", { separator: "_" })).toBe(
-        "hello_world"
+        "hello_world",
       )
     })
 
@@ -130,23 +130,39 @@ describe("slug utilities", () => {
 
     describe("with allowDots option", () => {
       it("should preserve dots when allowDots is true", () => {
-        expect(convertToSlug("My File.txt", { allowDots: true })).toBe("my-file.txt")
-        expect(convertToSlug("Archive.tar.gz", { allowDots: true })).toBe("archive.tar.gz")
+        expect(convertToSlug("My File.txt", { allowDots: true })).toBe(
+          "my-file.txt",
+        )
+        expect(convertToSlug("Archive.tar.gz", { allowDots: true })).toBe(
+          "archive.tar.gz",
+        )
       })
 
       it("should replace dots with separator when allowDots is false", () => {
-        expect(convertToSlug("file.name", { allowDots: false })).toBe("file-name")
-        expect(convertToSlug("www.example.com", { allowDots: false })).toBe("www-example-com")
+        expect(convertToSlug("file.name", { allowDots: false })).toBe(
+          "file-name",
+        )
+        expect(convertToSlug("www.example.com", { allowDots: false })).toBe(
+          "www-example-com",
+        )
       })
 
       it("should collapse mixed separators and dots", () => {
         // Preference for dot if allowed
-        expect(convertToSlug("file.-name", { allowDots: true })).toBe("file.name")
-        expect(convertToSlug("file-.name", { allowDots: true })).toBe("file.name")
-        expect(convertToSlug("file..name", { allowDots: true })).toBe("file.name")
-        
+        expect(convertToSlug("file.-name", { allowDots: true })).toBe(
+          "file.name",
+        )
+        expect(convertToSlug("file-.name", { allowDots: true })).toBe(
+          "file.name",
+        )
+        expect(convertToSlug("file..name", { allowDots: true })).toBe(
+          "file.name",
+        )
+
         // Regular collapse when not allowed
-        expect(convertToSlug("file..name", { allowDots: false })).toBe("file-name")
+        expect(convertToSlug("file..name", { allowDots: false })).toBe(
+          "file-name",
+        )
       })
 
       it("should trim leading/trailing dots", () => {
@@ -160,28 +176,28 @@ describe("slug utilities", () => {
     it("should return base slug if not in existing list", () => {
       expect(generateUniqueSlug("hello-world", [])).toBe("hello-world")
       expect(generateUniqueSlug("hello-world", ["other-slug"])).toBe(
-        "hello-world"
+        "hello-world",
       )
     })
 
     it("should append number if slug exists", () => {
       expect(generateUniqueSlug("hello-world", ["hello-world"])).toBe(
-        "hello-world-1"
+        "hello-world-1",
       )
     })
 
     it("should increment until unique", () => {
       expect(
-        generateUniqueSlug("hello-world", ["hello-world", "hello-world-1"])
+        generateUniqueSlug("hello-world", ["hello-world", "hello-world-1"]),
       ).toBe("hello-world-2")
       expect(generateUniqueSlug("test", ["test", "test-1", "test-2"])).toBe(
-        "test-3"
+        "test-3",
       )
     })
 
     it("should handle custom separator", () => {
       expect(
-        generateUniqueSlug("hello-world", ["hello-world"], { separator: "_" })
+        generateUniqueSlug("hello-world", ["hello-world"], { separator: "_" }),
       ).toBe("hello-world_1")
     })
   })

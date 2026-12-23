@@ -37,25 +37,25 @@ describe("sleep utilities", () => {
 
     it("should throw error for empty parameters", async () => {
       await expect(sleep({})).rejects.toThrow(
-        "Sleep parameters cannot be empty"
+        "Sleep parameters cannot be empty",
       )
     })
 
     it("should throw error for negative milliseconds", async () => {
       await expect(sleep({ milliseconds: -100 })).rejects.toThrow(
-        "Milliseconds cannot be negative"
+        "Milliseconds cannot be negative",
       )
     })
 
     it("should throw error for negative seconds", async () => {
       await expect(sleep({ seconds: -1 })).rejects.toThrow(
-        "Seconds cannot be negative"
+        "Seconds cannot be negative",
       )
     })
 
     it("should throw error for negative minutes", async () => {
       await expect(sleep({ minutes: -1 })).rejects.toThrow(
-        "Minutes cannot be negative"
+        "Minutes cannot be negative",
       )
     })
 
@@ -71,7 +71,7 @@ describe("sleep utilities", () => {
 
     it("should throw error for delay too large", async () => {
       await expect(sleep({ milliseconds: 2147483648 })).rejects.toThrow(
-        "Delay too large"
+        "Delay too large",
       )
     })
   })
@@ -114,25 +114,25 @@ describe("sleep utilities", () => {
 
     it("should throw error for invalid random milliseconds range", async () => {
       await expect(
-        sleep({ random: { milliseconds: { min: -1, max: 100 } } })
+        sleep({ random: { milliseconds: { min: -1, max: 100 } } }),
       ).rejects.toThrow("Invalid random milliseconds range")
     })
 
     it("should throw error for invalid random seconds range", async () => {
       await expect(
-        sleep({ random: { seconds: { min: 5, max: 2 } } })
+        sleep({ random: { seconds: { min: 5, max: 2 } } }),
       ).rejects.toThrow("Invalid random seconds range")
     })
 
     it("should throw error for invalid random minutes range", async () => {
       await expect(
-        sleep({ random: { minutes: { min: 10, max: 5 } } })
+        sleep({ random: { minutes: { min: 10, max: 5 } } }),
       ).rejects.toThrow("Invalid random minutes range")
     })
 
     it("should throw error when random type not specified", async () => {
       await expect(sleep({ random: {} })).rejects.toThrow(
-        "Random delay type must be specified"
+        "Random delay type must be specified",
       )
     })
   })

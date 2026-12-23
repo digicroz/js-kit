@@ -49,25 +49,25 @@ describe("enum utilities", () => {
 
     it("should throw error for invalid value", () => {
       expect(() => requireEnumValue(Colors, "yellow")).toThrow(
-        "Invalid enum value: yellow"
+        "Invalid enum value: yellow",
       )
       expect(() => requireEnumValue(Colors, "purple")).toThrow(
-        "Invalid enum value: purple"
+        "Invalid enum value: purple",
       )
     })
 
     it("should throw error with correct message", () => {
       expect(() => requireEnumValue(Status, "deleted")).toThrow(
-        "Invalid enum value: deleted"
+        "Invalid enum value: deleted",
       )
     })
 
     it("should be case sensitive", () => {
       expect(() => requireEnumValue(Colors, "Red")).toThrow(
-        "Invalid enum value: Red"
+        "Invalid enum value: Red",
       )
       expect(() => requireEnumValue(Colors, "RED")).toThrow(
-        "Invalid enum value: RED"
+        "Invalid enum value: RED",
       )
     })
 
@@ -85,7 +85,7 @@ describe("enum utilities", () => {
       const Numbers = ["1", "2", "3"] as const
       expect(requireEnumValue(Numbers, "1")).toBe("1")
       expect(() => requireEnumValue(Numbers, "4")).toThrow(
-        "Invalid enum value: 4"
+        "Invalid enum value: 4",
       )
     })
   })

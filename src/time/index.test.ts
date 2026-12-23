@@ -34,7 +34,7 @@ describe("time utilities", () => {
 
     it("should combine multiple units", () => {
       expect(convertToSeconds({ hours: 1, minutes: 30, seconds: 45 })).toBe(
-        5445
+        5445,
       )
     })
 
@@ -75,26 +75,26 @@ describe("time utilities", () => {
 
     it("should throw error for invalid date string", () => {
       expect(() => getUnixTimestampMs("invalid")).toThrow(
-        "Invalid date provided"
+        "Invalid date provided",
       )
     })
 
     it("should throw error for invalid number", () => {
       expect(() => getUnixTimestampMs(NaN)).toThrow(
-        "Invalid timestamp provided"
+        "Invalid timestamp provided",
       )
     })
 
     it("should throw error for negative timestamp", () => {
       expect(() => getUnixTimestampMs(-1000)).toThrow(
-        "Timestamp is outside valid range"
+        "Timestamp is outside valid range",
       )
     })
 
     it("should throw error for timestamp too far in future", () => {
       const farFuture = Date.now() + 200 * 365 * 24 * 60 * 60 * 1000
       expect(() => getUnixTimestampMs(farFuture)).toThrow(
-        "Timestamp is outside valid range"
+        "Timestamp is outside valid range",
       )
     })
   })

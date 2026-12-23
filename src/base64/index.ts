@@ -15,7 +15,7 @@ export function decodeFromBase64<T = unknown>(base64: string): T {
   try {
     const json = Buffer.from(base64, "base64").toString("utf8")
     return JSON.parse(json)
-  } catch (error) {
+  } catch {
     throw new Error("Failed to decode base64 string")
   }
 }

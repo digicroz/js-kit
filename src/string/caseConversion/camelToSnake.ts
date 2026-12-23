@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 // camelCase → snake_case (string)
 type CamelToSnake<S extends string> = S extends `${infer T}${infer U}`
   ? U extends Uncapitalize<U>

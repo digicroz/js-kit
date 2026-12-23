@@ -116,11 +116,13 @@ export function convertToSlug(
   }
 
   // Remove leading and trailing separators (and dots)
-  const trimRegex = new RegExp(
-    `^[${escapedSeparator}${allowDots ? "\\." : ""}]+|[${escapedSeparator}${allowDots ? "\\." : ""}]+$`,
-    "g",
-  )
-  return slug.replace(trimRegex, "")
+  // Scanning from each end is linear, unlike an end-anchored regex
+  const trimChars = allowDots ? `${separator}.` : separator
+  let start = 0
+  let end = slug.length
+  while (start < end && trimChars.includes(slug.charAt(start))) start++
+  while (end > start && trimChars.includes(slug.charAt(end - 1))) end--
+  return slug.slice(start, end)
 }
 
 /**
@@ -146,14 +148,16 @@ export function generateUniqueSlug(
 ): string {
   const { separator = "-" } = options
 
-  if (!existingSlugs.includes(baseSlug)) {
+  const existing = new Set(existingSlugs)
+
+  if (!existing.has(baseSlug)) {
     return baseSlug
   }
 
   let counter = 1
   let uniqueSlug = `${baseSlug}${separator}${counter}`
 
-  while (existingSlugs.includes(uniqueSlug)) {
+  while (existing.has(uniqueSlug)) {
     counter++
     uniqueSlug = `${baseSlug}${separator}${counter}`
   }

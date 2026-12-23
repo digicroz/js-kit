@@ -1,3 +1,5 @@
+import { hasConvertibleKeys, setOwnKey } from "./objectHelpers"
+
 // Convert snake_case string to camelCase
 type SnakeToCamel<S extends string> = S extends `${infer T}_${infer U}`
   ? `${T}${Capitalize<SnakeToCamel<U>>}`
@@ -41,7 +43,8 @@ type Options<Paths extends string = string> = {
 }
 
 /**
- * Converts all keys in an object from snake_case to camelCase recursively
+ * Converts all keys in an object from snake_case to camelCase recursively.
+ * Built-ins (Date, Map, URL...) are kept as is
  */
 export function objectKeysToCamelCase<
   T extends Record<string, any>,
@@ -53,19 +56,13 @@ export function objectKeysToCamelCase<
 ): ObjectKeysToCamelCaseResult<T, IgnoredPaths> {
   if (obj === null || typeof obj !== "object") return obj as any
 
-  if (
-    obj instanceof Date ||
-    obj instanceof RegExp ||
-    typeof obj === "function"
-  ) {
-    return obj as any
-  }
-
   if (Array.isArray(obj)) {
     return obj.map((item, index) =>
       objectKeysToCamelCase(item, options, `${currentPath}[${index}]`),
     ) as any
   }
+
+  if (!hasConvertibleKeys(obj)) return obj as any
 
   return Object.keys(obj).reduce((acc, key) => {
     const camelKey = toCamelCase(key)
@@ -77,11 +74,11 @@ export function objectKeysToCamelCase<
         (path) => nextPath === path || nextPath.startsWith(path + "."),
       )
     ) {
-      acc[camelKey] = obj[key]
+      setOwnKey(acc, camelKey, obj[key])
       return acc
     }
 
-    acc[camelKey] = objectKeysToCamelCase(obj[key], options, nextPath)
+    setOwnKey(acc, camelKey, objectKeysToCamelCase(obj[key], options, nextPath))
 
     return acc
   }, {} as any)

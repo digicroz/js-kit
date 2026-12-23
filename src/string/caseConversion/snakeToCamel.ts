@@ -11,7 +11,7 @@ export type ObjectKeysToCamelCaseResult<
   T,
   IgnoredPaths extends string = never,
   CurrentPath extends string = "",
-> = T extends readonly any[]
+> = T extends readonly unknown[]
   ? ObjectKeysToCamelCaseResult<T[number], IgnoredPaths, CurrentPath>[]
   : T extends Date | RegExp | Function
     ? T
@@ -33,13 +33,40 @@ export type ObjectKeysToCamelCaseResult<
  * Converts a snake_case string to camelCase
  */
 export const toCamelCase = <T extends string>(str: T): ToCamelCaseResult<T> => {
-  return str.replace(/_([a-z])/g, (_, char) =>
+  return str.replace(/_([a-z])/g, (_, char: string) =>
     char.toUpperCase(),
   ) as ToCamelCaseResult<T>
 }
 
 type Options<Paths extends string = string> = {
-  ignoredPaths?: readonly Paths[]
+  ignoredPaths?: readonly Paths[] | undefined
+}
+
+const convertKeys = (
+  value: unknown,
+  ignoredPaths: readonly string[],
+  currentPath: string,
+): unknown => {
+  if (Array.isArray(value)) {
+    return value.map((item, index) =>
+      convertKeys(item, ignoredPaths, `${currentPath}[${index}]`),
+    )
+  }
+  if (!hasConvertibleKeys(value)) return value
+
+  const result: Record<string, unknown> = {}
+  for (const key of Object.keys(value)) {
+    const path = currentPath ? `${currentPath}.${key}` : key
+    const isIgnored = ignoredPaths.some(
+      (ignored) => path === ignored || path.startsWith(`${ignored}.`),
+    )
+    setOwnKey(
+      result,
+      toCamelCase(key),
+      isIgnored ? value[key] : convertKeys(value[key], ignoredPaths, path),
+    )
+  }
+  return result
 }
 
 /**
@@ -47,6 +74,7 @@ type Options<Paths extends string = string> = {
  * Built-ins (Date, Map, URL...) are kept as is
  */
 export function objectKeysToCamelCase<
+  // oxlint-disable-next-line typescript/no-explicit-any -- interfaces aren't assignable to Record<string, unknown>
   T extends Record<string, any>,
   IgnoredPaths extends string = never,
 >(
@@ -54,32 +82,9 @@ export function objectKeysToCamelCase<
   options?: Options<IgnoredPaths>,
   currentPath: string = "",
 ): ObjectKeysToCamelCaseResult<T, IgnoredPaths> {
-  if (obj === null || typeof obj !== "object") return obj as any
-
-  if (Array.isArray(obj)) {
-    return obj.map((item, index) =>
-      objectKeysToCamelCase(item, options, `${currentPath}[${index}]`),
-    ) as any
-  }
-
-  if (!hasConvertibleKeys(obj)) return obj as any
-
-  return Object.keys(obj).reduce((acc, key) => {
-    const camelKey = toCamelCase(key)
-
-    const nextPath = currentPath ? `${currentPath}.${key}` : key
-
-    if (
-      options?.ignoredPaths?.some(
-        (path) => nextPath === path || nextPath.startsWith(path + "."),
-      )
-    ) {
-      setOwnKey(acc, camelKey, obj[key])
-      return acc
-    }
-
-    setOwnKey(acc, camelKey, objectKeysToCamelCase(obj[key], options, nextPath))
-
-    return acc
-  }, {} as any)
+  return convertKeys(
+    obj,
+    options?.ignoredPaths ?? [],
+    currentPath,
+  ) as ObjectKeysToCamelCaseResult<T, IgnoredPaths>
 }

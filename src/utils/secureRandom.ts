@@ -23,10 +23,12 @@ export const secureRandoms = (count: number): number[] => {
     const batch = Math.min(count - result.length, MAX_FLOATS_PER_CALL)
     const buf = new Uint32Array(batch * 2)
     webCrypto.getRandomValues(buf)
-    for (let i = 0; i < buf.length; i += 2) {
+    const view = new DataView(buf.buffer)
+    for (let i = 0; i < buf.byteLength; i += 8) {
       // 27 + 26 = 53 random bits, same resolution as a double mantissa
       result.push(
-        ((buf[i]! >>> 5) * 67108864 + (buf[i + 1]! >>> 6)) / 9007199254740992,
+        ((view.getUint32(i) >>> 5) * 67108864 + (view.getUint32(i + 4) >>> 6)) /
+          9007199254740992,
       )
     }
   }
@@ -34,4 +36,8 @@ export const secureRandoms = (count: number): number[] => {
 }
 
 /** A single uniform random float in [0, 1). See secureRandoms. */
-export const secureRandom = (): number => secureRandoms(1)[0]!
+export const secureRandom = (): number => {
+  const [value] = secureRandoms(1)
+  if (value === undefined) throw new Error("No random value generated")
+  return value
+}

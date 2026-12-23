@@ -23,12 +23,12 @@ export default defineConfig({
         "src/index.ts", // Main entry point - just re-exports
         "src/string/caseConversion/index.ts", // Just re-exports
       ],
-      // Set coverage thresholds (adjust as needed)
+      // Set coverage thresholds (raise them, never lower them)
       thresholds: {
-        lines: 80,
-        functions: 80,
-        branches: 75,
-        statements: 80,
+        lines: 95,
+        functions: 95,
+        branches: 90,
+        statements: 95,
       },
     },
 

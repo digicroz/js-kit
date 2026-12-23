@@ -7,8 +7,8 @@ export type StdError<E extends string | number = string, D = undefined> = {
   status: "error"
   error: {
     code: E
-    message?: string
-    details?: D
+    message?: string | undefined
+    details?: D | undefined
   }
 }
 

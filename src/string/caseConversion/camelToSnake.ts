@@ -12,7 +12,7 @@ export type ToSnakeCaseResult<T extends string> = CamelToSnake<T>
 export type ObjectKeysToSnakeCaseResult<T> = {
   [
     K in keyof T as CamelToSnake<Extract<K, string>>
-  ]: T[K] extends readonly any[]
+  ]: T[K] extends readonly unknown[]
     ? ObjectKeysToSnakeCaseResult<T[K][number]>[]
     : T[K] extends object
       ? ObjectKeysToSnakeCaseResult<T[K]>
@@ -41,6 +41,17 @@ export const toSnakeCase = <T extends string>(
   )
 }
 
+const convertKeys = (value: unknown): unknown => {
+  if (Array.isArray(value)) return value.map((item) => convertKeys(item))
+  if (!hasConvertibleKeys(value)) return value
+
+  const result: Record<string, unknown> = {}
+  for (const key of Object.keys(value)) {
+    setOwnKey(result, toSnakeCase(key), convertKeys(value[key]))
+  }
+  return result
+}
+
 /**
  * Converts all keys in an object from camelCase to snake_case recursively
  * Handles nested objects and arrays. Built-ins (Date, Map, URL...) are kept as is
@@ -49,18 +60,9 @@ export const toSnakeCase = <T extends string>(
  * objectKeysToSnakeCase({ firstName: 'John', userInfo: { phoneNumber: '123' } })
  * // { first_name: 'John', user_info: { phone_number: '123' } }
  */
+// oxlint-disable-next-line typescript/no-explicit-any -- interfaces aren't assignable to Record<string, unknown>
 export function objectKeysToSnakeCase<T extends Record<string, any>>(
   obj: T,
 ): ObjectKeysToSnakeCaseResult<T> {
-  if (obj === null || typeof obj !== "object") return obj as any
-  if (Array.isArray(obj)) {
-    return obj.map(objectKeysToSnakeCase) as any
-  }
-  if (!hasConvertibleKeys(obj)) return obj as any
-
-  return Object.keys(obj).reduce((acc, key) => {
-    const snakeKey = toSnakeCase(key)
-    setOwnKey(acc, snakeKey, objectKeysToSnakeCase(obj[key]))
-    return acc
-  }, {} as any)
+  return convertKeys(obj) as ObjectKeysToSnakeCaseResult<T>
 }

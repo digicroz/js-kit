@@ -11,7 +11,9 @@ type ExactUnionArray<Union, Arr extends readonly Union[]> =
       : never
     : never
 
-export function defineAllValues<Union>() {
+export function defineAllValues<Union>(): <Arr extends readonly Union[]>(
+  values: ExactUnionArray<Union, Arr>,
+) => ExactUnionArray<Union, Arr> {
   return <Arr extends readonly Union[]>(values: ExactUnionArray<Union, Arr>) =>
     values
 }

@@ -291,12 +291,14 @@
     "unlink": "npm unlink -g @digicroz/js-kit",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "lint": "oxlint --type-aware",
+    "lint": "oxlint --type-aware --report-unused-disable-directives-severity=error",
     "lint:fix": "oxlint --type-aware --fix",
     "typecheck": "tsc --noEmit --emitDeclarationOnly false && tsc -p tsconfig.test.json",
     "check": "npm run fmt:check && npm run lint && npm run typecheck",
     "preversion": "npm run check && npm run test",
-    "check:exports": "node scripts/check-exports.mjs"
+    "check:exports": "node scripts/check-exports.mjs",
+    "verify": "node scripts/verify.mjs",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

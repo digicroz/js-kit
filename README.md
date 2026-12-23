@@ -350,7 +350,7 @@ npm run test:watch
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! Please read [AGENTS.md](./AGENTS.md) first, and run `npm run verify` before you submit a Pull Request.
 
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feature/AmazingFeature`)

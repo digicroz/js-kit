@@ -7,5 +7,30 @@
   "rules": {
     "vitest/require-mock-type-parameters": "off"
   },
-  "ignorePatterns": ["dist", "coverage"]
+  "ignorePatterns": ["dist", "coverage"],
+  "overrides": [
+    {
+      "files": ["src/**/*.ts"],
+      "excludeFiles": ["**/*.test.ts"],
+      "rules": {
+        "eslint/eqeqeq": [
+          "error",
+          "always",
+          {
+            "null": "ignore"
+          }
+        ],
+        "eslint/no-console": "error",
+        "typescript/ban-ts-comment": "error",
+        "typescript/explicit-module-boundary-types": "error",
+        "typescript/no-explicit-any": "error",
+        "typescript/no-non-null-assertion": "error",
+        "typescript/no-unsafe-argument": "error",
+        "typescript/no-unsafe-assignment": "error",
+        "typescript/no-unsafe-call": "error",
+        "typescript/no-unsafe-member-access": "error",
+        "typescript/no-unsafe-return": "error"
+      }
+    }
+  ]
 }

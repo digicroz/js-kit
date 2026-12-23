@@ -1,0 +1,3 @@
+#!/bin/sh
+# Everything CI checks, before the code leaves this machine.
+exec npm run --silent verify

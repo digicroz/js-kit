@@ -28,8 +28,8 @@ export function isBrowserEnvironment(): boolean {
  */
 export function isWebWorkerEnvironment(): boolean {
   return (
-    typeof (globalThis as any).importScripts === "function" &&
-    typeof window === "undefined"
+    typeof (globalThis as { importScripts?: unknown }).importScripts ===
+      "function" && typeof window === "undefined"
   )
 }
 

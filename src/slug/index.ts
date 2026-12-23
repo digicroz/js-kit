@@ -17,7 +17,7 @@
  */
 export function isValidSlug(
   slug: string,
-  options: { allowDots?: boolean } = {},
+  options: { allowDots?: boolean | undefined } = {},
 ): boolean {
   if (!slug || typeof slug !== "string") {
     return false
@@ -71,7 +71,10 @@ export function isValidSlug(
  */
 export function convertToSlug(
   text: string,
-  options: { separator?: string; allowDots?: boolean } = {},
+  options: {
+    separator?: string | undefined
+    allowDots?: boolean | undefined
+  } = {},
 ): string {
   const { separator = "-", allowDots = false } = options
 
@@ -144,7 +147,7 @@ export function convertToSlug(
 export function generateUniqueSlug(
   baseSlug: string,
   existingSlugs: string[],
-  options: { separator?: string } = {},
+  options: { separator?: string | undefined } = {},
 ): string {
   const { separator = "-" } = options
 
@@ -193,8 +196,10 @@ export function generateUniqueSlug(
  * ```
  */
 export function zodSlugValidation(
-  optionsOrMessage?: string | { message?: string; allowDots?: boolean },
-) {
+  optionsOrMessage?:
+    | string
+    | { message?: string; allowDots?: boolean | undefined },
+): (val: string) => boolean {
   const options =
     typeof optionsOrMessage === "string"
       ? { message: optionsOrMessage }
@@ -227,9 +232,9 @@ export function zodSlugValidation(
  * ```
  */
 export function zodSlugTransform(options?: {
-  separator?: string
-  allowDots?: boolean
-}) {
+  separator?: string | undefined
+  allowDots?: boolean | undefined
+}): (val: string) => string {
   return (val: string) => convertToSlug(val, options)
 }
 
@@ -256,8 +261,14 @@ export const slugSchema = {
    * Requires zod to be installed: npm install zod
    */
   create: (
-    customMessageOrOptions?: string | { message?: string; allowDots?: boolean },
-  ) => {
+    customMessageOrOptions?:
+      | string
+      | { message?: string; allowDots?: boolean | undefined },
+  ): {
+    _type: "slug-validator"
+    validate: (val: string) => boolean
+    message: string
+  } => {
     // Dynamic import to avoid making zod a required dependency
     const options =
       typeof customMessageOrOptions === "string"
@@ -298,5 +309,7 @@ export const autoSlugSchema = {
   /**
    * Get a transform function for Zod
    */
-  transform: (options?: { separator?: string }) => zodSlugTransform(options),
+  transform: (options?: {
+    separator?: string | undefined
+  }): ((val: string) => string) => zodSlugTransform(options),
 }

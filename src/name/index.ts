@@ -14,7 +14,7 @@
  */
 export function isValidName(
   name: string,
-  options: { allowedSpecialChars?: string[] } = {},
+  options: { allowedSpecialChars?: string[] | undefined } = {},
 ): boolean {
   if (!name || typeof name !== "string") {
     return false
@@ -56,7 +56,7 @@ export function isValidName(
  */
 export function normalizeName(
   text: string,
-  options: { allowedSpecialChars?: string[] } = {},
+  options: { allowedSpecialChars?: string[] | undefined } = {},
 ): string {
   if (!text || typeof text !== "string") {
     return ""
@@ -90,7 +90,7 @@ export function normalizeName(
   // Let's collapse any sequence of allowed special chars into the *first* char of that sequence.
   normalized = normalized.replace(
     new RegExp(`[${escapedChars}]{2,}`, "g"),
-    (match) => match[0],
+    (match) => match.charAt(0),
   )
 
   // Trim leading/trailing special chars. Runs are already collapsed, so at most
@@ -109,8 +109,8 @@ export function normalizeName(
 export function zodNameValidation(
   optionsOrMessage?:
     | string
-    | { message?: string; allowedSpecialChars?: string[] },
-) {
+    | { message?: string; allowedSpecialChars?: string[] | undefined },
+): (val: string) => boolean {
   const options =
     typeof optionsOrMessage === "string"
       ? { message: optionsOrMessage }
@@ -123,7 +123,9 @@ export function zodNameValidation(
 /**
  * Zod transform helper for name normalization
  */
-export function zodNameTransform(options?: { allowedSpecialChars?: string[] }) {
+export function zodNameTransform(options?: {
+  allowedSpecialChars?: string[] | undefined
+}): (val: string) => string {
   return (val: string) => normalizeName(val, options)
 }
 
@@ -134,8 +136,12 @@ export const nameSchema = {
   create: (
     customMessageOrOptions?:
       | string
-      | { message?: string; allowedSpecialChars?: string[] },
-  ) => {
+      | { message?: string; allowedSpecialChars?: string[] | undefined },
+  ): {
+    _type: "name-validator"
+    validate: (val: string) => boolean
+    message: string
+  } => {
     const options =
       typeof customMessageOrOptions === "string"
         ? { message: customMessageOrOptions }

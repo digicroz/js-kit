@@ -3,7 +3,10 @@
  * instances. False for built-ins such as Date, Map, URL and typed arrays, which
  * would lose their data if they were rebuilt key by key.
  */
-export const hasConvertibleKeys = (value: object): boolean => {
+export const hasConvertibleKeys = (
+  value: unknown,
+): value is Record<string, unknown> => {
+  if (value === null || typeof value !== "object") return false
   const proto: unknown = Object.getPrototypeOf(value)
   return (
     proto === null ||

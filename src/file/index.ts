@@ -1,12 +1,18 @@
 // Universal File/Buffer types mapping for TS
 // "File" and "Blob" are DOM types. "Buffer" is a Node type.
-// We use 'any' or check existence to avoid build errors in pure Node/Browser setups without full libs.
+// We accept 'unknown' and check at runtime, so neither set of types is required.
 
 import { convertToSlug } from "../slug"
 
-export async function getArrayBuffer(input: any): Promise<ArrayBuffer> {
+type BlobLike = { arrayBuffer: () => Promise<ArrayBuffer> }
+
+const isBlobLike = (input: unknown): input is BlobLike =>
+  typeof (input as Partial<BlobLike> | null | undefined)?.arrayBuffer ===
+  "function"
+
+export async function getArrayBuffer(input: unknown): Promise<ArrayBuffer> {
   // Browser: File or Blob
-  if (input && typeof input.arrayBuffer === "function") {
+  if (isBlobLike(input)) {
     return await input.arrayBuffer()
   }
 
@@ -30,7 +36,10 @@ export async function getArrayBuffer(input: any): Promise<ArrayBuffer> {
   throw new Error("Unsupported input type for hashing")
 }
 
-export async function hashContent(input: any, hashLength = 8): Promise<string> {
+export async function hashContent(
+  input: unknown,
+  hashLength = 8,
+): Promise<string> {
   const buffer = await getArrayBuffer(input)
 
   // Browser + Node 15+ (if global crypto is available or polyfilled)
@@ -55,13 +64,14 @@ export async function hashContent(input: any, hashLength = 8): Promise<string> {
   try {
     // Dynamic require to avoid static analysis issues in some bundlers if targeting browser only
     // However, in a general js-kit, we can just try it.
-    const nodeCrypto = require("crypto")
+    const nodeCrypto = require("crypto") as typeof import("node:crypto")
     const hash = nodeCrypto
       .createHash("sha256")
       .update(Buffer.from(buffer))
       .digest("hex")
     return hash.slice(0, hashLength)
   } catch (e) {
+    // oxlint-disable-next-line eslint/no-console -- shows why the fallback failed
     console.warn("Crypto fallback failed", e)
     throw new Error("No crypto implementation found")
   }
@@ -78,7 +88,7 @@ export interface HashedFilenameOptions {
 }
 
 export async function getHashedFilename(
-  input: any,
+  input: unknown,
   originalName: string,
   options: HashedFilenameOptions = {},
 ): Promise<string> {

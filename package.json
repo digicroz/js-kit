@@ -176,8 +176,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsup",
-    "dev": "tsup --watch",
+    "build": "tsdown",
+    "dev": "tsdown --watch",
     "clean": "npx rimraf dist",
     "test": "node scripts/vitest.mjs run",
     "test:watch": "node scripts/vitest.mjs",
@@ -204,8 +204,8 @@
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
-    "tsup": "^8.5.0",
-    "typescript": "^5.4.0",
+    "tsdown": "0.23.11",
+    "typescript": "^7.1.2",
     "vitest": "^4.0.16"
   }
 }

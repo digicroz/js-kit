@@ -38,7 +38,7 @@ This library is designed to work across multiple JavaScript environments:
 - 📦 **Tree Shakable** - Import only what you need
 - 🧪 **100% Test Coverage** - 211 tests with comprehensive coverage across all modules
 - 📖 **Well Documented** - JSDoc comments for all functions
-- 🔧 **Modern Build** - Built with tsup for optimal bundling
+- 🔧 **Modern Build** - Built with tsdown for optimal bundling
 - 💡 **Excellent IDE Support** - Full auto-completion and IntelliSense support
 - 🌐 **Cross-Platform** - Works in Node.js, browsers, and web workers
 

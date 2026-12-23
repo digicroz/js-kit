@@ -88,7 +88,9 @@ export async function getHashedFilename(
   const dotIndex = originalName.lastIndexOf(".")
   const base = dotIndex > 0 ? originalName.slice(0, dotIndex) : originalName
   const ext = dotIndex > 0 ? originalName.slice(dotIndex + 1) : ""
+  // The name is often user input, so keep path separators and markup out
+  const safeExt = ext.replace(/[^a-zA-Z0-9]/g, "")
 
   const safeBase = sanitizeFilename(base)
-  return ext ? `${safeBase}.${hash}.${ext}` : `${safeBase}.${hash}`
+  return safeExt ? `${safeBase}.${hash}.${safeExt}` : `${safeBase}.${hash}`
 }

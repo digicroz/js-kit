@@ -93,9 +93,10 @@ export function normalizeName(
     (match) => match[0],
   )
 
-  // Trim leading/trailing special chars
+  // Trim leading/trailing special chars. Runs are already collapsed, so at most
+  // one is left at each end
   normalized = normalized.replace(
-    new RegExp(`^[${escapedChars}]+|[${escapedChars}]+$`, "g"),
+    new RegExp(`^[${escapedChars}]|[${escapedChars}]$`, "g"),
     "",
   )
 

@@ -25,6 +25,22 @@ npm run test:coverage
 npm run test:coverage:watch
 ```
 
+## Verification Tests
+
+Files in `src/verification` check rules rather than single examples. They run with `npm test`.
+
+| File | What it checks |
+| --- | --- |
+| `properties.test.ts` | Rules that must hold for any input, tried on random and awkward values with fast-check |
+| `bounded.test.ts` | Every string of up to 6 characters from a small alphabet |
+| `regex.test.ts` | No regex in `src` can take more than linear time (ReDoS), using recheck |
+| `types.test.ts` | Types match runtime values. Types are checked by `npm run typecheck` |
+
+- Always `await fc.assert(...)`. Without it, a failing rule is not reported by its own test. `npm run lint` catches this.
+- To replay a failure, pass the printed `seed` and `path` as the second argument of `fc.assert`.
+- If you add a function that uses a regex, call it in the `beforeAll` of `regex.test.ts`. A test fails if you forget.
+- After `npm run build`, `npm run check:exports` checks that every module can be imported and required.
+
 ## Incremental Testing (Watch Mode)
 
 **Watch mode is the recommended way to develop** - it provides instant feedback as you write code:

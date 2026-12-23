@@ -1,3 +1,5 @@
+import { hasConvertibleKeys, setOwnKey } from "./objectHelpers"
+
 // camelCase → snake_case (string)
 type CamelToSnake<S extends string> = S extends `${infer T}${infer U}`
   ? U extends Uncapitalize<U>
@@ -29,15 +31,19 @@ export type ObjectKeysToSnakeCaseResult<T> = {
 export const toSnakeCase = <T extends string>(
   value: T,
 ): ToSnakeCaseResult<T> => {
-  return value
-    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1_$2") // Handle consecutive caps like XMLParser
-    .replace(/([a-z\d])([A-Z])/g, "$1_$2") // Handle normal camelCase
-    .toLowerCase() as ToSnakeCaseResult<T>
+  return (
+    value
+      // Handle consecutive caps like XMLParser. The lookahead keeps this linear:
+      // matching the whole run of capitals is quadratic on long input
+      .replace(/([A-Z])(?=[A-Z][a-z])/g, "$1_")
+      .replace(/([a-z\d])([A-Z])/g, "$1_$2") // Handle normal camelCase
+      .toLowerCase() as ToSnakeCaseResult<T>
+  )
 }
 
 /**
  * Converts all keys in an object from camelCase to snake_case recursively
- * Handles nested objects and arrays
+ * Handles nested objects and arrays. Built-ins (Date, Map, URL...) are kept as is
  *
  * @example
  * objectKeysToSnakeCase({ firstName: 'John', userInfo: { phoneNumber: '123' } })
@@ -47,16 +53,14 @@ export function objectKeysToSnakeCase<T extends Record<string, any>>(
   obj: T,
 ): ObjectKeysToSnakeCaseResult<T> {
   if (obj === null || typeof obj !== "object") return obj as any
-  if (obj instanceof Date) {
-    return obj as any
-  }
   if (Array.isArray(obj)) {
     return obj.map(objectKeysToSnakeCase) as any
   }
+  if (!hasConvertibleKeys(obj)) return obj as any
 
   return Object.keys(obj).reduce((acc, key) => {
     const snakeKey = toSnakeCase(key)
-    acc[snakeKey] = objectKeysToSnakeCase(obj[key])
+    setOwnKey(acc, snakeKey, objectKeysToSnakeCase(obj[key]))
     return acc
   }, {} as any)
 }

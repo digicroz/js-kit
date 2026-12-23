@@ -186,6 +186,9 @@ import {
 | `time`   | `convertToSeconds`, `getUnixTimestamp`, `getUnixTimestampMs`                                                                                                   | Time conversion and timestamp utilities                        |
 | `utils`  | `isNodeEnvironment`, `isBrowserEnvironment`, `isWebWorkerEnvironment`, `getEnvironment`, `assertNodeEnvironment`, `assertBrowserEnvironment`                   | Environment detection and assertions                           |
 | `std-response` | `stdResponse.success`, `stdResponse.error`, `StdSuccess`, `StdError`, `StdResponse` | Standardized API response types and utilities |
+| `base64` | `encodeToBase64`, `decodeFromBase64` | JSON to and from base64 (needs a global `Buffer`) |
+| `name` | `isValidName`, `normalizeName`, `zodNameValidation`, `zodNameTransform`, `nameSchema` | Name validation and normalization |
+| `file` | `getArrayBuffer`, `hashContent`, `sanitizeFilename`, `getHashedFilename` | File hashing and safe filenames |
 | `types`  | `Prettify`                                                                                                                                                     | Utility types for TypeScript development                       |
 
 ## TypeScript Configuration

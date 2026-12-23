@@ -68,6 +68,15 @@
       ],
       "std-response": [
         "./dist/std-response/index.d.ts"
+      ],
+      "base64": [
+        "./dist/base64/index.d.ts"
+      ],
+      "name": [
+        "./dist/name/index.d.ts"
+      ],
+      "file": [
+        "./dist/file/index.d.ts"
       ]
     }
   },
@@ -205,6 +214,42 @@
         "default": "./dist/std-response/index.js"
       },
       "default": "./dist/std-response/index.js"
+    },
+    "./base64": {
+      "react-native": "./dist/base64/index.js",
+      "require": {
+        "types": "./dist/base64/index.d.cts",
+        "default": "./dist/base64/index.cjs"
+      },
+      "import": {
+        "types": "./dist/base64/index.d.ts",
+        "default": "./dist/base64/index.js"
+      },
+      "default": "./dist/base64/index.js"
+    },
+    "./name": {
+      "react-native": "./dist/name/index.js",
+      "require": {
+        "types": "./dist/name/index.d.cts",
+        "default": "./dist/name/index.cjs"
+      },
+      "import": {
+        "types": "./dist/name/index.d.ts",
+        "default": "./dist/name/index.js"
+      },
+      "default": "./dist/name/index.js"
+    },
+    "./file": {
+      "react-native": "./dist/file/index.js",
+      "require": {
+        "types": "./dist/file/index.d.cts",
+        "default": "./dist/file/index.cjs"
+      },
+      "import": {
+        "types": "./dist/file/index.d.ts",
+        "default": "./dist/file/index.js"
+      },
+      "default": "./dist/file/index.js"
     }
   },
   "files": [
@@ -233,13 +278,13 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
-    "clean": "npx rimraf dist",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
     "test": "node scripts/vitest.mjs run",
     "test:watch": "node scripts/vitest.mjs",
     "test:ui": "node scripts/vitest.mjs --ui",
     "test:coverage": "node scripts/vitest.mjs run --coverage",
     "test:coverage:watch": "node scripts/vitest.mjs --coverage",
-    "prepublishOnly": "npm run clean && npm run test && npm run build",
+    "prepublishOnly": "npm run clean && npm run test && npm run build && npm run check:exports",
     "release:patch": "npm version patch",
     "postversion": "git push && git push --tags && npm publish",
     "link": "npm run build && npm link",
@@ -248,17 +293,20 @@
     "fmt:check": "oxfmt --check",
     "lint": "oxlint --type-aware",
     "lint:fix": "oxlint --type-aware --fix",
-    "typecheck": "tsc --noEmit --emitDeclarationOnly false",
+    "typecheck": "tsc --noEmit --emitDeclarationOnly false && tsc -p tsconfig.test.json",
     "check": "npm run fmt:check && npm run lint && npm run typecheck",
-    "preversion": "npm run check && npm run test"
+    "preversion": "npm run check && npm run test",
+    "check:exports": "node scripts/check-exports.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
+    "fast-check": "5.0.1",
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
+    "recheck": "4.6.2",
     "tsdown": "0.23.11",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"

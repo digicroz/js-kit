@@ -30,19 +30,19 @@ describe("randomStringWithFixedLength", () => {
 
   it("should throw error for non-integer length", () => {
     expect(() => randomStringWithFixedLength(5.5)).toThrow(
-      "Length must be a positive integer."
+      "Length must be a positive integer.",
     )
   })
 
   it("should throw error for zero length", () => {
     expect(() => randomStringWithFixedLength(0)).toThrow(
-      "Length must be a positive integer."
+      "Length must be a positive integer.",
     )
   })
 
   it("should throw error for negative length", () => {
     expect(() => randomStringWithFixedLength(-5)).toThrow(
-      "Length must be a positive integer."
+      "Length must be a positive integer.",
     )
   })
 })

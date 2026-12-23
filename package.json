@@ -188,15 +188,21 @@
     "release:patch": "npm version patch",
     "postversion": "git push && git push --tags && npm publish",
     "link": "npm run build && npm link",
-    "unlink": "npm unlink -g @digicroz/js-kit"
+    "unlink": "npm unlink -g @digicroz/js-kit",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint --type-aware",
+    "lint:fix": "oxlint --type-aware --fix"
   },
   "devDependencies": {
     "@types/node": "^24.3.0",
     "@vitest/coverage-v8": "^4.0.16",
     "@vitest/ui": "^4.0.16",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
     "tsup": "^8.5.0",
     "typescript": "^5.4.0",
     "vitest": "^4.0.16"
-  },
-  "dependencies": {}
+  }
 }

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 // camelCase → snake_case (string)
 type CamelToSnake<S extends string> = S extends `${infer T}${infer U}`
   ? U extends Uncapitalize<U>
@@ -9,13 +8,13 @@ type CamelToSnake<S extends string> = S extends `${infer T}${infer U}`
 export type ToSnakeCaseResult<T extends string> = CamelToSnake<T>
 // object keys
 export type ObjectKeysToSnakeCaseResult<T> = {
-  [K in keyof T as CamelToSnake<
-    Extract<K, string>
-  >]: T[K] extends readonly any[]
+  [
+    K in keyof T as CamelToSnake<Extract<K, string>>
+  ]: T[K] extends readonly any[]
     ? ObjectKeysToSnakeCaseResult<T[K][number]>[]
     : T[K] extends object
-    ? ObjectKeysToSnakeCaseResult<T[K]>
-    : T[K]
+      ? ObjectKeysToSnakeCaseResult<T[K]>
+      : T[K]
 }
 
 /**
@@ -28,7 +27,7 @@ export type ObjectKeysToSnakeCaseResult<T> = {
  * toSnakeCase('XMLParser') // 'xml_parser'
  */
 export const toSnakeCase = <T extends string>(
-  value: T
+  value: T,
 ): ToSnakeCaseResult<T> => {
   return value
     .replace(/([A-Z]+)([A-Z][a-z])/g, "$1_$2") // Handle consecutive caps like XMLParser
@@ -45,12 +44,12 @@ export const toSnakeCase = <T extends string>(
  * // { first_name: 'John', user_info: { phone_number: '123' } }
  */
 export function objectKeysToSnakeCase<T extends Record<string, any>>(
-  obj: T
+  obj: T,
 ): ObjectKeysToSnakeCaseResult<T> {
   if (obj === null || typeof obj !== "object") return obj as any
   if (obj instanceof Date) {
-  return obj as any
-}
+    return obj as any
+  }
   if (Array.isArray(obj)) {
     return obj.map(objectKeysToSnakeCase) as any
   }

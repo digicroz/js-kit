@@ -1,4 +1,6 @@
-type CryptoLike = { getRandomValues: <T extends ArrayBufferView>(array: T) => T };
+type CryptoLike = {
+  getRandomValues: <T extends ArrayBufferView>(array: T) => T
+}
 
 /**
  * Uniform random float in [0, 1), drop-in for Math.random().
@@ -7,12 +9,15 @@ type CryptoLike = { getRandomValues: <T extends ArrayBufferView>(array: T) => T 
  * without a polyfill), so the result is NOT guaranteed secure on those runtimes.
  */
 export const secureRandom = (): number => {
-  const webCrypto = (globalThis as { crypto?: CryptoLike }).crypto;
+  const webCrypto = (globalThis as { crypto?: CryptoLike }).crypto
   if (webCrypto === undefined) {
-    return Math.random();
+    return Math.random()
   }
-  const buf = new Uint32Array(2);
-  webCrypto.getRandomValues(buf);
+  const buf = new Uint32Array(2)
+  webCrypto.getRandomValues(buf)
   // 27 + 26 = 53 random bits, same resolution as a double mantissa
-  return (((buf[0] ?? 0) >>> 5) * 67108864 + ((buf[1] ?? 0) >>> 6)) / 9007199254740992;
-};
+  return (
+    (((buf[0] ?? 0) >>> 5) * 67108864 + ((buf[1] ?? 0) >>> 6)) /
+    9007199254740992
+  )
+}

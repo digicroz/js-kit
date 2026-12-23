@@ -17,7 +17,7 @@ export function convertToSeconds(
     days?: number
     months?: number
     years?: number
-  } = {}
+  } = {},
 ): number {
   const {
     seconds = 0,

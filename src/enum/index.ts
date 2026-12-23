@@ -13,7 +13,7 @@
  */
 export const parseEnumValue = <T extends readonly string[]>(
   enumArray: T,
-  value: string
+  value: string,
 ): T[number] | undefined => {
   return enumArray.includes(value as T[number])
     ? (value as T[number])
@@ -22,7 +22,7 @@ export const parseEnumValue = <T extends readonly string[]>(
 
 export const requireEnumValue = <T extends readonly string[]>(
   enumArray: T,
-  value: string
+  value: string,
 ): T[number] => {
   if (!enumArray.includes(value as T[number])) {
     throw new Error(`Invalid enum value: ${value}`)

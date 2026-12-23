@@ -5,7 +5,7 @@ describe("string/truncate", () => {
   describe("truncateText", () => {
     it("should truncate text longer than maxLength", () => {
       expect(truncateText({ text: "Hello World", maxLength: 5 })).toBe(
-        "Hello..."
+        "Hello...",
       )
     })
 
@@ -15,19 +15,19 @@ describe("string/truncate", () => {
 
     it("should use default maxLength of 10", () => {
       expect(truncateText({ text: "This is a long text" })).toBe(
-        "This is a ..."
+        "This is a ...",
       )
     })
 
     it("should use custom suffix", () => {
       expect(
-        truncateText({ text: "Hello World", maxLength: 5, suffix: "---" })
+        truncateText({ text: "Hello World", maxLength: 5, suffix: "---" }),
       ).toBe("Hello---")
     })
 
     it("should handle empty suffix", () => {
       expect(
-        truncateText({ text: "Hello World", maxLength: 5, suffix: "" })
+        truncateText({ text: "Hello World", maxLength: 5, suffix: "" }),
       ).toBe("Hello")
     })
 
@@ -45,13 +45,13 @@ describe("string/truncate", () => {
 
     it("should handle unicode characters", () => {
       expect(truncateText({ text: "Hello 世界", maxLength: 5 })).toBe(
-        "Hello..."
+        "Hello...",
       )
     })
 
     it("should handle emojis", () => {
       expect(truncateText({ text: "Hello 🌍🌎🌏", maxLength: 6 })).toBe(
-        "Hello ..."
+        "Hello ...",
       )
     })
   })

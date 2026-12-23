@@ -6,7 +6,7 @@
     "types": ["node"],
     "declaration": true,
     "declarationMap": true,
-       "emitDeclarationOnly": true,
+    "emitDeclarationOnly": true,
     "rootDir": "./src",
     "declarationDir": "dist",
     "outDir": "dist",

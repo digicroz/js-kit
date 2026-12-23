@@ -179,11 +179,11 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "clean": "npx rimraf dist",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage",
-    "test:coverage:watch": "vitest --coverage",
+    "test": "node scripts/vitest.mjs run",
+    "test:watch": "node scripts/vitest.mjs",
+    "test:ui": "node scripts/vitest.mjs --ui",
+    "test:coverage": "node scripts/vitest.mjs run --coverage",
+    "test:coverage:watch": "node scripts/vitest.mjs --coverage",
     "prepublishOnly": "npm run clean && npm run test && npm run build",
     "release:patch": "npm version patch",
     "postversion": "git push && git push --tags && npm publish",
@@ -192,7 +192,10 @@
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "lint": "oxlint --type-aware",
-    "lint:fix": "oxlint --type-aware --fix"
+    "lint:fix": "oxlint --type-aware --fix",
+    "typecheck": "tsc --noEmit --emitDeclarationOnly false",
+    "check": "npm run fmt:check && npm run lint && npm run typecheck",
+    "preversion": "npm run check && npm run test"
   },
   "devDependencies": {
     "@types/node": "^24.3.0",
